@@ -107,46 +107,6 @@ class CandidateController extends Controller
         return view('dashboard.candidates.index', ['title' => 'Candidates']);
     }
 
-    public function export(Request $request)
-    {
-        $search = trim((string) $request->query('search', ''));
-        $candidates = $this->candidatesQuery($search)
-            ->orderByDesc('created_at')
-            ->orderByDesc('id')
-            ->get();
-
-        $escape = static fn ($value) => e($value ?? '-');
-        $rows = '';
-
-        foreach ($candidates as $index => $candidate) {
-            $jobs = $candidate->jobCandidates
-                ->map(fn ($jobCandidate) => optional($jobCandidate->job)->title ?? 'Unknown Job')
-                ->unique()
-                ->implode(', ');
-
-            $rows .= '<tr>'
-                . '<td>' . ($index + 1) . '</td>'
-                . '<td>' . $escape($candidate->name) . '</td>'
-                . '<td>' . $escape($candidate->email) . '</td>'
-                . '<td>' . $escape($candidate->phone) . '</td>'
-                . '<td>' . $escape($jobs) . '</td>'
-                . '<td>' . $escape($this->candidateLatestMilestone($candidate)) . '</td>'
-                . '<td>' . $escape($candidate->linkedin_url) . '</td>'
-                . '<td>' . $escape($candidate->cv_url) . '</td>'
-                . '</tr>';
-        }
-
-        $html = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>'
-            . '<table border="1"><thead><tr>'
-            . '<th>No</th><th>Name</th><th>Email</th><th>Phone</th><th>Jobs</th>'
-            . '<th>Latest Milestone</th><th>LinkedIn</th><th>CV</th>'
-            . '</tr></thead><tbody>' . $rows . '</tbody></table></body></html>';
-
-        return response($html)
-            ->header('Content-Type', 'application/vnd.ms-excel; charset=UTF-8')
-            ->header('Content-Disposition', 'attachment; filename="candidates-' . now()->format('Y-m-d-His') . '.xls"');
-    }
-
     public function create()
     {
         return view('dashboard.candidates.create', ['title' => 'Create Candidate']);
