@@ -75,12 +75,10 @@ $(function () {
         searching: true,
         responsive: true,
         autoWidth: false,
-        dom: "<'row mb-3'<'col-md-6'B><'col-md-6 d-flex justify-content-end'lf>>" +
-             "<'row'<'col-12'tr>>" +
-             "<'row mt-3'<'col-md-5'i><'col-md-7'p>>",
+        dom: '<"row mb-3"<"col-sm-5"B><"col-sm-7"fr>>t<"row mt-3"<"col-sm-5"i><"col-sm-7"lp>>',
         buttons: [
             {
-                extend: 'excelHtml5',
+                extend: 'excel',
                 text: '<i class="fa fa-file-excel"></i> Export Excel',
                 className: 'btn btn-success btn-sm',
                 title: 'Candidates',
