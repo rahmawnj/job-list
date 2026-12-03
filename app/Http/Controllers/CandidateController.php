@@ -52,65 +52,38 @@ class CandidateController extends Controller
 
     public function index(Request $request)
     {
-        // DataTables sends a draw parameter with its AJAX request. Use it as the
-        // response discriminator instead of relying only on Laravel's ajax() check.
-        if ($request->has('draw')) {
-            $draw = (int) $request->input('draw');
-            $start = max(0, (int) $request->input('start', 0));
-            $requestedLength = (int) $request->input('length', 10);
-            $length = $requestedLength === -1 ? null : min(max($requestedLength, 1), 100);
-            $search = trim((string) $request->input('search.value', ''));
+        // Load candidates directly with the page. DataTables handles search,
+        // ordering, pagination, and Excel export in the browser.
+        $candidates = $this->candidatesQuery()
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->get();
 
-            $totalRecords = Candidate::count();
-            $query = $this->candidatesQuery($search);
-            $recordsFiltered = (clone $query)->count();
+        $data = $candidates->values()->map(function ($candidate, $key) {
+            return [
+                'no' => $key + 1,
+                'name' => $candidate->name,
+                'email' => $candidate->email,
+                'phone' => $candidate->phone,
+                'jobs' => $candidate->jobCandidates->map(function ($jobCandidate) {
+                    return [
+                        'title' => optional($jobCandidate->job)->title ?? 'Unknown Job',
+                        'url' => url('/dashboard/jobs/' . $jobCandidate->job_id . '/candidates'),
+                    ];
+                })->values(),
+                'latest_milestone' => $this->candidateLatestMilestone($candidate),
+                'linkedin_url' => $candidate->linkedin_url,
+                'cv_url' => $candidate->cv_url,
+                'edit_url' => url('/dashboard/candidates/' . $candidate->id . '/edit'),
+                'show_url' => url('/dashboard/candidates/' . $candidate->id),
+                'delete_url' => url('/dashboard/candidates/' . $candidate->id),
+            ];
+        });
 
-            $order = $request->input('order.0');
-            $orderColumns = [0 => 'id', 1 => 'name', 2 => 'email', 3 => 'phone'];
-
-            if ($order && isset($order['column'], $order['dir'])) {
-                $column = $orderColumns[(int) $order['column']] ?? 'id';
-                $query->orderBy($column, $order['dir'] === 'asc' ? 'asc' : 'desc');
-            } else {
-                $query->orderByDesc('created_at')->orderByDesc('id');
-            }
-
-            if ($length !== null) {
-                $query->skip($start)->take($length);
-            }
-
-            $candidates = $query->get();
-
-            $data = $candidates->values()->map(function ($candidate, $key) use ($start) {
-                return [
-                    'no' => $start + $key + 1,
-                    'name' => $candidate->name,
-                    'email' => $candidate->email,
-                    'phone' => $candidate->phone,
-                    'jobs' => $candidate->jobCandidates->map(function ($jobCandidate) {
-                        return [
-                            'title' => optional($jobCandidate->job)->title ?? 'Unknown Job',
-                            'url' => url('/dashboard/jobs/' . $jobCandidate->job_id . '/candidates'),
-                        ];
-                    })->values(),
-                    'latest_milestone' => $this->candidateLatestMilestone($candidate),
-                    'linkedin_url' => $candidate->linkedin_url,
-                    'cv_url' => $candidate->cv_url,
-                    'edit_url' => url('/dashboard/candidates/' . $candidate->id . '/edit'),
-                    'show_url' => url('/dashboard/candidates/' . $candidate->id),
-                    'delete_url' => url('/dashboard/candidates/' . $candidate->id),
-                ];
-            });
-
-            return response()->json([
-                'draw' => $draw,
-                'recordsTotal' => $totalRecords,
-                'recordsFiltered' => $recordsFiltered,
-                'data' => $data,
-            ]);
-        }
-
-        return view('dashboard.candidates.index', ['title' => 'Candidates']);
+        return view('dashboard.candidates.index', [
+            'title' => 'Candidates',
+            'candidates' => $data,
+        ]);
     }
 
     public function create()
