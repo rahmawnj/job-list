@@ -55,8 +55,8 @@ class CandidateController extends Controller
         if ($request->ajax() && $request->has('draw')) {
             $draw = (int) $request->input('draw');
             $start = max(0, (int) $request->input('start', 0));
-            $length = (int) $request->input('length', 10);
-            $length = $length === -1 ? 1000 : min(max($length, 1), 100);
+            $requestedLength = (int) $request->input('length', 10);
+            $length = $requestedLength === -1 ? null : min(max($requestedLength, 1), 100);
             $search = trim((string) $request->input('search.value', ''));
 
             $totalRecords = Candidate::count();
@@ -73,7 +73,11 @@ class CandidateController extends Controller
                 $query->orderByDesc('created_at')->orderByDesc('id');
             }
 
-            $candidates = $query->skip($start)->take($length)->get();
+            if ($length !== null) {
+                $query->skip($start)->take($length);
+            }
+
+            $candidates = $query->get();
 
             $data = $candidates->values()->map(function ($candidate, $key) use ($start) {
                 return [
