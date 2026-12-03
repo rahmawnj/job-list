@@ -14,6 +14,7 @@
                 <div class="panel-heading">
                     <h4 class="panel-title">{{$title}}</h4>
                     <div class="panel-heading-btn">
+                        <a href="/dashboard/candidates/export" id="export-candidates" class="btn btn-success btn-sm me-1"><i class="fa fa-file-excel"></i> Export Excel</a>
                         <a href="/dashboard/candidates/create" class="btn btn-primary btn-sm"><i class="fa fa-plus"></i> Add Candidate</a>
                     </div>
                 </div>
@@ -69,7 +70,7 @@ $(function () {
         });
     }
 
-    $('#data-table-candidates').DataTable({
+    var candidatesTable = $('#data-table-candidates').DataTable({
         processing: true,
         serverSide: true,
         searching: true,
@@ -187,6 +188,16 @@ $(function () {
             emptyTable: 'Belum ada data kandidat',
             paginate: { first: 'Pertama', last: 'Terakhir', next: 'Berikutnya', previous: 'Sebelumnya' }
         }
+    });
+
+    $('#export-candidates').on('click', function (e) {
+        e.preventDefault();
+        var search = candidatesTable.search();
+        var url = $(this).attr('href');
+        if (search) {
+            url += '?search=' + encodeURIComponent(search);
+        }
+        window.location.href = url;
     });
 
     $('#data-table-candidates').on('submit', '.btn-del-form', function (e) {
