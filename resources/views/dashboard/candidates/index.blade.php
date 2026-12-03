@@ -100,7 +100,10 @@ $(function () {
                 // Load the complete result set once; DataTables handles pagination in the browser.
                 data.start = 0;
                 data.length = -1;
-                data.search.value = '';
+                // Do not modify data.search.value: depending on the DataTables build,
+                // the search object may not be present in the AJAX payload.
+                // The controller defaults to an empty search and client-side search
+                // is handled by DataTables after all rows are loaded.
             },
             error: function (xhr) {
                 console.error('Candidates DataTables AJAX error', xhr.status, xhr.responseText);
