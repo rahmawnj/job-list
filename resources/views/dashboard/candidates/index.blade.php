@@ -14,7 +14,6 @@
                 <div class="panel-heading">
                     <h4 class="panel-title">{{$title}}</h4>
                     <div class="panel-heading-btn">
-                        <a href="/dashboard/candidates/export" id="export-candidates" class="btn btn-success btn-sm me-1"><i class="fa fa-file-excel"></i> Export Excel</a>
                         <a href="/dashboard/candidates/create" class="btn btn-primary btn-sm"><i class="fa fa-plus"></i> Add Candidate</a>
                     </div>
                 </div>
@@ -76,6 +75,26 @@ $(function () {
         searching: true,
         responsive: true,
         autoWidth: false,
+        dom: "<'row mb-3'<'col-md-6'B><'col-md-6'f>>" +
+             "<'row'<'col-12'tr>>" +
+             "<'row mt-3'<'col-md-5'i><'col-md-7'p>>",
+        buttons: [
+            {
+                extend: 'excelHtml5',
+                text: '<i class="fa fa-file-excel"></i> Export Excel',
+                className: 'btn btn-success btn-sm',
+                title: 'Candidates',
+                filename: 'candidates',
+                exportOptions: {
+                    columns: [0, 1, 2, 3, 4, 5, 6, 7],
+                    modifier: {
+                        search: 'applied',
+                        order: 'applied',
+                        page: 'current'
+                    }
+                }
+            }
+        ],
         ajax: {
             url: '/dashboard/candidates',
             type: 'GET',
@@ -188,16 +207,6 @@ $(function () {
             emptyTable: 'Belum ada data kandidat',
             paginate: { first: 'Pertama', last: 'Terakhir', next: 'Berikutnya', previous: 'Sebelumnya' }
         }
-    });
-
-    $('#export-candidates').on('click', function (e) {
-        e.preventDefault();
-        var search = candidatesTable.search();
-        var url = $(this).attr('href');
-        if (search) {
-            url += '?search=' + encodeURIComponent(search);
-        }
-        window.location.href = url;
     });
 
     $('#data-table-candidates').on('submit', '.btn-del-form', function (e) {
