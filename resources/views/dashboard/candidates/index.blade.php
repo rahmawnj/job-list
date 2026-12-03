@@ -71,7 +71,7 @@ $(function () {
 
     var candidatesTable = $('#data-table-candidates').DataTable({
         processing: true,
-        serverSide: true,
+        serverSide: false,
         searching: true,
         responsive: true,
         autoWidth: false,
@@ -90,7 +90,7 @@ $(function () {
                     modifier: {
                         search: 'applied',
                         order: 'applied',
-                        page: 'current'
+                        page: 'all'
                     }
                 }
             }
@@ -99,6 +99,12 @@ $(function () {
             url: '/dashboard/candidates',
             type: 'GET',
             headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            data: function (data) {
+                // Load the complete result set once; DataTables handles pagination in the browser.
+                data.start = 0;
+                data.length = -1;
+                data.search.value = '';
+            },
             error: function (xhr) {
                 console.error('Candidates DataTables AJAX error', xhr.status, xhr.responseText);
             }
