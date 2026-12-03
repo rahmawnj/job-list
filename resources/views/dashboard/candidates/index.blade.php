@@ -83,7 +83,7 @@ $(function () {
                 title: 'Candidates',
                 filename: 'candidates',
                 exportOptions: {
-                    columns: [0, 1, 2, 3, 4, 5, 6, 7],
+                    columns: [0, 1, 2, 3, 4, 5, 6],
                     modifier: {
                         search: 'applied',
                         order: 'applied',
