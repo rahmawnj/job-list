@@ -75,7 +75,7 @@ $(function () {
         searching: true,
         responsive: true,
         autoWidth: false,
-        dom: "<'row mb-3'<'col-md-6'B><'col-md-6'f>>" +
+        dom: "<'row mb-3'<'col-md-6'B><'col-md-6 d-flex justify-content-end'lf>>" +
              "<'row'<'col-12'tr>>" +
              "<'row mt-3'<'col-md-5'i><'col-md-7'p>>",
         buttons: [
