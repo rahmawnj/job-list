@@ -182,7 +182,6 @@ Route::name('admin.')->group(function(){
     Route::put('/applyprocess/store',[ApplyprocessController::class,'store'])->middleware('auth');
     Route::resource('/dashboard/mediasocials',MediasocialController::class)->middleware('auth');
     Route::resource('/dashboard/companies',CompanyController::class)->middleware('auth');
-    Route::get('/dashboard/candidates/export',[CandidateController::class,'export'])->middleware('auth')->name('candidates.export');
     Route::resource('/dashboard/candidates',CandidateController::class)->middleware('auth');
     Route::get('/dashboard/jobcategories/slug',[JobcategoryController::class,'slug'])->middleware('auth');
     Route::resource('/dashboard/jobcategories',JobcategoryController::class)->middleware('auth');
