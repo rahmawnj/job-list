@@ -84,6 +84,7 @@ $(function () {
                 filename: 'candidates',
                 exportOptions: {
                     columns: [0, 1, 2, 3, 4, 5, 6],
+                    orthogonal: 'export',
                     modifier: {
                         search: 'applied',
                         order: 'applied',
