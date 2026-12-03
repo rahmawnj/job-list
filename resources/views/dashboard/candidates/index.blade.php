@@ -95,11 +95,15 @@ $(function () {
         data: @json($candidates),
         columns: [
             {
-                data: 'no',
-                name: 'id',
+                data: null,
+                name: 'row_number',
+                orderable: false,
                 searchable: false,
                 className: 'fw-bold text-inverse',
-                width: '1%'
+                width: '1%',
+                render: function (data, type, row, meta) {
+                    return meta.row + 1;
+                }
             },
             {
                 data: 'name',
@@ -183,7 +187,7 @@ $(function () {
                 }
             }
         ],
-        order: [[0, 'desc']],
+        order: [],
         pageLength: 10,
         lengthMenu: [10, 25, 50, 100],
         language: {
