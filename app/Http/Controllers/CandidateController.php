@@ -52,7 +52,9 @@ class CandidateController extends Controller
 
     public function index(Request $request)
     {
-        if ($request->ajax() && $request->has('draw')) {
+        // DataTables sends a draw parameter with its AJAX request. Use it as the
+        // response discriminator instead of relying only on Laravel's ajax() check.
+        if ($request->has('draw')) {
             $draw = (int) $request->input('draw');
             $start = max(0, (int) $request->input('start', 0));
             $requestedLength = (int) $request->input('length', 10);
