@@ -48,7 +48,7 @@ class CompanyController extends Controller
             // Ordering dari DataTables
             $order = $request->input('order.0');
             if ($order && isset($order['column'], $order['dir'])) {
-                $columns = ['id', 'logo', 'name', 'email', 'phone', 'jobs_count', 'action'];
+                $columns = ['id', 'logo', 'name', 'email', 'phone', 'pic_name', 'pic_position', 'pic_phone', 'jobs_count', 'action'];
                 $orderColumn = $columns[(int) $order['column']] ?? 'id';
                 $orderDir = $order['dir'] === 'asc' ? 'asc' : 'desc';
 
@@ -61,6 +61,15 @@ class CompanyController extends Controller
                         break;
                     case 'phone':
                         $query->orderBy('companies.phone', $orderDir);
+                        break;
+                    case 'pic_name':
+                        $query->orderBy('companies.pic_name', $orderDir);
+                        break;
+                    case 'pic_position':
+                        $query->orderBy('companies.pic_position', $orderDir);
+                        break;
+                    case 'pic_phone':
+                        $query->orderBy('companies.pic_phone', $orderDir);
                         break;
                     case 'jobs_count':
                         $query->orderBy('jobs_count', $orderDir);
