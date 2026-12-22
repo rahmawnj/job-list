@@ -40,6 +40,12 @@
                         <dd>{{$company->email}}</dd>
                         <dt>Phone</dt>
                         <dd>{{$company->phone}}</dd>
+                        <dt>Nama PIC / HRD</dt>
+                        <dd>{{$company->pic_name ?: '-'}}</dd>
+                        <dt>No. Telepon PIC</dt>
+                        <dd>{{$company->pic_phone ?: '-'}}</dd>
+                        <dt>Jabatan PIC</dt>
+                        <dd>{{$company->pic_position ?: '-'}}</dd>
                         <dt>Website</dt>
                         <dd>{{$company->website}}</dd>
                         <dt>Address</dt>
