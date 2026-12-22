@@ -19,6 +19,9 @@ return new class extends Migration
             $table->string('email')->nullable();
             $table->text('description')->nullable();
             $table->string('phone')->nullable();
+            $table->string('pic_name')->nullable();
+            $table->string('pic_phone')->nullable();
+            $table->enum('pic_position', ['Staff', 'SPV', 'Manager'])->nullable();
             $table->string('website')->nullable();
             $table->string('logo')->nullable();
             $table->text('address')->nullable();
