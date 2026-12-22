@@ -85,7 +85,7 @@ $(function () {
         dom: '<"row"<"col-sm-5"B><"col-sm-7"fr>>t<"row"<"col-sm-5"i><"col-sm-7"p>>',
         buttons: [
             {
-                extend: 'excel',
+                extend: 'excelHtml5',
                 className: 'btn-sm',
                 title: 'Companies',
                 filename: 'companies',
@@ -97,6 +97,18 @@ $(function () {
                         order: 'applied',
                         page: 'all'
                     }
+                },
+                action: function (e, dt, button, config) {
+                    var currentPageLength = dt.page.len();
+                    var excelAction = $.fn.dataTable.ext.buttons.excelHtml5.action;
+
+                    // Minta seluruh hasil dari server, bukan hanya halaman yang sedang tampil.
+                    dt.one('draw', function () {
+                        excelAction.call(this, e, dt, button, config);
+                        dt.page.len(currentPageLength).draw(false);
+                    });
+
+                    dt.page.len(-1).draw();
                 }
             }
         ],
