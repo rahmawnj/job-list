@@ -34,6 +34,9 @@ class CompanyController extends Controller
                     $q->where('name', 'like', "%{$search}%")
                       ->orWhere('email', 'like', "%{$search}%")
                       ->orWhere('phone', 'like', "%{$search}%")
+                      ->orWhere('pic_name', 'like', "%{$search}%")
+                      ->orWhere('pic_phone', 'like', "%{$search}%")
+                      ->orWhere('pic_position', 'like', "%{$search}%")
                       ->orWhere('website', 'like', "%{$search}%")
                       ->orWhere('address', 'like', "%{$search}%")
                       ->orWhere('description', 'like', "%{$search}%");
@@ -85,6 +88,9 @@ class CompanyController extends Controller
                     'name'       => $company->name,
                     'email'      => $company->email,
                     'phone'      => $company->phone,
+                    'pic_name'   => $company->pic_name,
+                    'pic_phone'  => $company->pic_phone,
+                    'pic_position' => $company->pic_position,
                     'jobs_count' => (int) $company->jobs_count,
                     'edit_url'   => url('/dashboard/companies/' . $company->id . '/edit'),
                     'show_url'   => url('/dashboard/companies/' . $company->id),
@@ -131,10 +137,16 @@ class CompanyController extends Controller
             'name' => 'required',
             'website' => 'required',
             'show' => 'required',
+            'pic_name' => 'nullable|string|max:255',
+            'pic_phone' => 'nullable|string|max:30',
+            'pic_position' => 'nullable|in:Staff,SPV,Manager',
             'logo' => 'image|file|max:2048'
         ]);
         $validatedData['email'] = $request->email;
         $validatedData['phone'] = $request->phone;
+        $validatedData['pic_name'] = $request->pic_name;
+        $validatedData['pic_phone'] = $request->pic_phone;
+        $validatedData['pic_position'] = $request->pic_position;
         $validatedData['address'] = $request->address;
         $validatedData['description'] = $request->description;
         if ($request->file('logo')) {
