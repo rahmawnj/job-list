@@ -50,7 +50,10 @@
                                 <th width="1%" data-orderable="false">Logo</th>
                                 <th class="text-nowrap">Company Name</th>
                                 <th class="text-nowrap">Email</th>
-                                <th class="text-nowrap">No. HP</th>
+                                <th class="text-nowrap">No. HP Perusahaan</th>
+                                <th class="text-nowrap">PIC / HRD</th>
+                                <th class="text-nowrap">Jabatan PIC</th>
+                                <th class="text-nowrap">No. HP PIC</th>
                                 <th class="text-nowrap">Jobs</th>
                                 <th class="text-nowrap" data-orderable="false">Action</th>
                             </tr>
@@ -90,7 +93,7 @@ $(function () {
                 title: 'Companies',
                 filename: 'companies',
                 exportOptions: {
-                    columns: [0, 2, 3, 4, 5],
+                    columns: [0, 2, 3, 4, 5, 6, 7, 8],
                     orthogonal: 'export',
                     modifier: {
                         search: 'applied',
@@ -118,7 +121,7 @@ $(function () {
                         dataType: 'json'
                     }).done(function (response) {
                         var exportTableElement = $('<table><thead><tr>' +
-                            '<th>No</th><th>Company Name</th><th>Email</th><th>No. HP</th><th>Jobs</th>' +
+                            '<th>No</th><th>Company Name</th><th>Email</th><th>No. HP Perusahaan</th><th>PIC / HRD</th><th>Jabatan PIC</th><th>No. HP PIC</th><th>Jobs</th>' +
                             '</tr></thead><tbody></tbody></table>').appendTo('body');
 
                         var exportTable = exportTableElement.DataTable({
@@ -128,6 +131,9 @@ $(function () {
                                 { data: 'name' },
                                 { data: 'email' },
                                 { data: 'phone' },
+                                { data: 'pic_name' },
+                                { data: 'pic_position' },
+                                { data: 'pic_phone' },
                                 { data: 'jobs_count' }
                             ],
                             paging: false,
@@ -191,6 +197,9 @@ $(function () {
             { data: 'name',  name: 'name'  },
             { data: 'email', name: 'email', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
             { data: 'phone', name: 'phone', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
+            { data: 'pic_name', name: 'pic_name', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
+            { data: 'pic_position', name: 'pic_position', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
+            { data: 'pic_phone', name: 'pic_phone', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
             {
                 data: 'jobs_count',
                 name: 'jobs_count',
