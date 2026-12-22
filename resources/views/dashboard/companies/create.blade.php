@@ -82,6 +82,26 @@
                             @enderror
                             </div>
                             <div class="mb-3">
+                                <label class="form-label" for="pic_name">Nama PIC / HRD</label>
+                                <input class="form-control" type="text" name="pic_name" id="pic_name" value="{{ old('pic_name') }}">
+                                @error('pic_name')<span class="text-sm text-danger">{{ $message }}</span>@enderror
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="pic_phone">No. Telepon PIC</label>
+                                <input class="form-control" type="text" name="pic_phone" id="pic_phone" value="{{ old('pic_phone') }}">
+                                @error('pic_phone')<span class="text-sm text-danger">{{ $message }}</span>@enderror
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="pic_position">Jabatan PIC</label>
+                                <select class="form-control" name="pic_position" id="pic_position">
+                                    <option value="">Pilih Jabatan</option>
+                                    <option value="Staff" {{ old('pic_position') === 'Staff' ? 'selected' : '' }}>Staff</option>
+                                    <option value="SPV" {{ old('pic_position') === 'SPV' ? 'selected' : '' }}>SPV</option>
+                                    <option value="Manager" {{ old('pic_position') === 'Manager' ? 'selected' : '' }}>Manager</option>
+                                </select>
+                                @error('pic_position')<span class="text-sm text-danger">{{ $message }}</span>@enderror
+                            </div>
+                            <div class="mb-3">
                                 <label class="form-label" for="website">Website</label>
                                 <input class="form-control" type="text" name="website" value="{{ old('website') }}" >
                                 @error('website')
