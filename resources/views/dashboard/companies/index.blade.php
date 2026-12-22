@@ -100,6 +100,7 @@ $(function () {
                 },
                 action: function (e, dt, button, config) {
                     var excelAction = $.fn.dataTable.ext.buttons.excelHtml5.action;
+                    var buttonContext = this;
                     var requestData = $.extend(true, {}, dt.ajax.params());
 
                     // Ambil semua data hasil filter/sort melalui request terpisah.
@@ -148,7 +149,7 @@ $(function () {
                             }
                         });
 
-                        excelAction.call(this, e, exportTable, button, exportConfig);
+                        excelAction.call(buttonContext, e, exportTable, button, exportConfig);
                         exportTable.destroy();
                         exportTableElement.remove();
                     }).fail(function (xhr) {
