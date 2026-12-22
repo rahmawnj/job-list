@@ -35,7 +35,7 @@
                                         <div class="flex-grow-1">
                                             <label class="form-label d-block" for="image">Logo Perusahaan</label>
                                             <input class="d-none" type="file" name="logo" id="image" accept="image/*" onchange="previewImage()">
-                                            <label for="image" class="btn btn-outline-primary mb-1">
+                                            <label for="image" class="btn btn-primary mb-1">
                                                 <i class="fa fa-upload me-1"></i> Pilih Logo
                                             </label>
                                             <span id="logo-file-name" class="text-muted ms-2 small">Belum ada file dipilih</span>
