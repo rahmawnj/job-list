@@ -82,6 +82,24 @@ $(function () {
         processing: true,
         serverSide: true,
         searching: true,
+        dom: '<"row"<"col-sm-5"B><"col-sm-7"fr>>t<"row"<"col-sm-5"i><"col-sm-7"p>>',
+        buttons: [
+            {
+                extend: 'excel',
+                className: 'btn-sm',
+                title: 'Companies',
+                filename: 'companies',
+                exportOptions: {
+                    columns: [0, 2, 3, 4, 5],
+                    orthogonal: 'export',
+                    modifier: {
+                        search: 'applied',
+                        order: 'applied',
+                        page: 'all'
+                    }
+                }
+            }
+        ],
         ajax: {
             url: '/dashboard/companies',
             type: 'GET',
