@@ -69,7 +69,10 @@ class CompanyController extends Controller
                 $query->orderBy('companies.id', 'desc');
             }
 
-            $companies = $query->skip($start)->take($length)->get();
+            // length = -1 digunakan saat export agar seluruh hasil (termasuk lintas halaman) dikirim.
+            $companies = $length === -1
+                ? $query->get()
+                : $query->skip($start)->take($length)->get();
 
             $data = $companies->map(function ($company, $key) use ($start) {
                 $logoUrl = $company->logo
