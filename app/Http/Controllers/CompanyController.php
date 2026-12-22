@@ -69,8 +69,8 @@ class CompanyController extends Controller
                 $query->orderBy('companies.id', 'desc');
             }
 
-            // length = -1 digunakan saat export agar seluruh hasil (termasuk lintas halaman) dikirim.
-            $companies = $length === -1
+            // Export mengambil seluruh hasil filter tanpa mengubah pagination DataTables utama.
+            $companies = $request->boolean('export_all')
                 ? $query->get()
                 : $query->skip($start)->take($length)->get();
 
