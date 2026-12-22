@@ -99,16 +99,64 @@ $(function () {
                     }
                 },
                 action: function (e, dt, button, config) {
-                    var currentPageLength = dt.page.len();
                     var excelAction = $.fn.dataTable.ext.buttons.excelHtml5.action;
+                    var requestData = $.extend(true, {}, dt.ajax.params());
 
-                    // Minta seluruh hasil dari server, bukan hanya halaman yang sedang tampil.
-                    dt.one('draw', function () {
-                        excelAction.call(this, e, dt, button, config);
-                        dt.page.len(currentPageLength).draw(false);
+                    // Ambil semua data hasil filter/sort melalui request terpisah.
+                    // Instance DataTables yang tampil tidak disentuh, jadi halaman dan pagination tetap.
+                    requestData.export_all = 1;
+                    requestData.start = 0;
+                    requestData.length = -1;
+
+                    $(button).addClass('disabled');
+
+                    $.ajax({
+                        url: '/dashboard/companies',
+                        type: 'GET',
+                        data: requestData,
+                        dataType: 'json'
+                    }).done(function (response) {
+                        var exportTableElement = $('<table><thead><tr>' +
+                            '<th>No</th><th>Company Name</th><th>Email</th><th>No. HP</th><th>Jobs</th>' +
+                            '</tr></thead><tbody></tbody></table>').appendTo('body');
+
+                        var exportTable = exportTableElement.DataTable({
+                            data: response.data || [],
+                            columns: [
+                                { data: 'no' },
+                                { data: 'name' },
+                                { data: 'email' },
+                                { data: 'phone' },
+                                { data: 'jobs_count' }
+                            ],
+                            paging: false,
+                            searching: false,
+                            ordering: false,
+                            info: false,
+                            dom: 't'
+                        });
+
+                        var exportConfig = $.extend(true, {}, config, {
+                            exportOptions: {
+                                columns: [0, 1, 2, 3, 4],
+                                orthogonal: 'export',
+                                modifier: {
+                                    search: 'none',
+                                    order: 'applied',
+                                    page: 'all'
+                                }
+                            }
+                        });
+
+                        excelAction.call(this, e, exportTable, button, exportConfig);
+                        exportTable.destroy();
+                        exportTableElement.remove();
+                    }).fail(function (xhr) {
+                        console.error('Companies export failed', xhr.status, xhr.responseText);
+                        alert('Gagal mengunduh data companies. Silakan coba lagi.');
+                    }).always(function () {
+                        $(button).removeClass('disabled');
                     });
-
-                    dt.page.len(-1).draw();
                 }
             }
         ],
