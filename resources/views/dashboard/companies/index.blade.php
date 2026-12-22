@@ -145,7 +145,7 @@ $(function () {
 
                         var exportConfig = $.extend(true, {}, config, {
                             exportOptions: {
-                                columns: [0, 1, 2, 3, 4],
+                                columns: [0, 1, 2, 3, 4, 5, 6, 7],
                                 orthogonal: 'export',
                                 modifier: {
                                     search: 'none',
