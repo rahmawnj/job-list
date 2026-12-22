@@ -33,10 +33,15 @@
                                             <img class="w-100 h-100" style="object-fit: contain;" src="{{ asset('img/default.png') }}" id="img-preview" alt="Logo preview">
                                         </figure>
                                         <div class="flex-grow-1">
-                                            <label class="form-label" for="image">Logo Perusahaan</label>
-                                            <input class="form-control" type="file" name="logo" id="image" accept="image/*" onchange="previewImage()" value="{{ old('logo') }}">
+                                            <label class="form-label d-block" for="image">Logo Perusahaan</label>
+                                            <input class="d-none" type="file" name="logo" id="image" accept="image/*" onchange="previewImage()">
+                                            <label for="image" class="btn btn-outline-primary mb-1">
+                                                <i class="fa fa-upload me-1"></i> Pilih Logo
+                                            </label>
+                                            <span id="logo-file-name" class="text-muted ms-2 small">Belum ada file dipilih</span>
+                                            <div class="small text-muted mt-1">Format gambar: JPG, PNG, atau format gambar lainnya.</div>
                                             @error('logo')
-                                                <span class="text-sm text-danger">{{ $message }}</span>
+                                                <span class="text-sm text-danger d-block">{{ $message }}</span>
                                             @enderror
                                         </div>
                                     </div>
@@ -136,4 +141,13 @@
             </div>
         </div>
     </div>
+@push('scripts')
+<script>
+    document.getElementById('image')?.addEventListener('change', function () {
+        const fileName = this.files?.[0]?.name || 'Belum ada file dipilih';
+        document.getElementById('logo-file-name').textContent = fileName;
+    });
+</script>
+@endpush
+
 @endsection
