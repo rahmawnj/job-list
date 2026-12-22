@@ -4,17 +4,15 @@
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="javascript:;">Home</a></li>
         <li class="breadcrumb-item"><a href="{{ url('/dashboard/companies') }}">Companies</a></li>
-        <li class="breadcrumb-item active">{{$title}}</li>
+        <li class="breadcrumb-item active">{{ $title }}</li>
     </ol>
-    <h1 class="page-header">{{$title}}</h1>
-    
+    <h1 class="page-header">{{ $title }}</h1>
+
     <div class="row mb-3">
         <div class="col-12">
-            <!-- BEGIN panel -->
-            <div class="panel panel-inverse" data-sortable-id="form-stuff-10">
-                <!-- BEGIN panel-heading -->
+            <div class="panel panel-inverse">
                 <div class="panel-heading">
-                    <h4 class="panel-title">{{$title}}</h4>
+                    <h4 class="panel-title">Company Information</h4>
                     <div class="panel-heading-btn">
                         <a href="javascript:;" class="btn btn-xs btn-icon btn-default" data-toggle="panel-expand"><i class="fa fa-expand"></i></a>
                         <a href="javascript:;" class="btn btn-xs btn-icon btn-success" data-toggle="panel-reload"><i class="fa fa-redo"></i></a>
@@ -22,39 +20,88 @@
                         <a href="javascript:;" class="btn btn-xs btn-icon btn-danger" data-toggle="panel-remove"><i class="fa fa-times"></i></a>
                     </div>
                 </div>
-                <!-- END panel-heading -->
-                <!-- BEGIN panel-body -->
                 <div class="panel-body">
-                    <figure class="m-auto d-flex justify-content-center rounded" style="width:100px; overflow:hidden;" >
-                        @if ($company->logo)
-                        <img class="h-100px my-n1 mx-n1" src="{{asset('storage/' . $company->logo)}}" id="img-preview" alt="">
-                        @else 
-                        <img class="h-100px my-n1 mx-n1" src="{{asset('img/default.png')}}" id="img-preview" alt="">
-                        @endif
-                    </figure>
+                    <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
+                        <figure class="m-0 rounded overflow-hidden flex-shrink-0" style="width: 88px; height: 88px;">
+                            @if ($company->logo)
+                                <img src="{{ asset('storage/' . $company->logo) }}" class="w-100 h-100" style="object-fit: contain;" id="img-preview" alt="Company logo">
+                            @else
+                                <img src="{{ asset('img/default.png') }}" class="w-100 h-100" style="object-fit: contain;" id="img-preview" alt="Default company logo">
+                            @endif
+                        </figure>
+                        <div>
+                            <h4 class="mb-1">{{ $company->name ?: '-' }}</h4>
+                            <div class="text-muted">{{ $company->email ?: '-' }}</div>
+                            <div class="mt-2">
+                                <span class="badge {{ $company->show == 'active' ? 'bg-success' : 'bg-warning' }}">
+                                    {{ ucfirst($company->show ?: 'unknown') }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
 
-                    <dl>
-                        <dt>Company Name</dt>
-                        <dd>{{$company->name}}</dd>
-                        <dt>Email</dt>
-                        <dd>{{$company->email}}</dd>
-                        <dt>Phone</dt>
-                        <dd>{{$company->phone}}</dd>
-                        <dt>Nama PIC / HRD</dt>
-                        <dd>{{$company->pic_name ?: '-'}}</dd>
-                        <dt>No. Telepon PIC</dt>
-                        <dd>{{$company->pic_phone ?: '-'}}</dd>
-                        <dt>Jabatan PIC</dt>
-                        <dd>{{$company->pic_position ?: '-'}}</dd>
-                        <dt>Website</dt>
-                        <dd>{{$company->website}}</dd>
-                        <dt>Address</dt>
-                        <dd>{{$company->address}}</dd>
-                        <dt>Description</dt>
-                        <dd>{{$company->description}}</dd>
-                        <dt>Display Status</dt>
-                        <dd class="badge {{($company->show == 'active') ? 'bg-success' : 'bg-warning'}}"> {{$company->show}} </dd>
-                    </dl>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="row">
+                                <dt class="col-sm-4 text-muted fw-normal">Company Name</dt>
+                                <dd class="col-sm-8 mb-2">{{ $company->name ?: '-' }}</dd>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row">
+                                <dt class="col-sm-4 text-muted fw-normal">Email</dt>
+                                <dd class="col-sm-8 mb-2">{{ $company->email ?: '-' }}</dd>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row">
+                                <dt class="col-sm-4 text-muted fw-normal">Company Phone</dt>
+                                <dd class="col-sm-8 mb-2">{{ $company->phone ?: '-' }}</dd>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row">
+                                <dt class="col-sm-4 text-muted fw-normal">PIC / HRD Name</dt>
+                                <dd class="col-sm-8 mb-2">{{ $company->pic_name ?: '-' }}</dd>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row">
+                                <dt class="col-sm-4 text-muted fw-normal">PIC Position</dt>
+                                <dd class="col-sm-8 mb-2">{{ $company->pic_position ?: '-' }}</dd>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row">
+                                <dt class="col-sm-4 text-muted fw-normal">PIC Phone</dt>
+                                <dd class="col-sm-8 mb-2">{{ $company->pic_phone ?: '-' }}</dd>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row">
+                                <dt class="col-sm-4 text-muted fw-normal">Website</dt>
+                                <dd class="col-sm-8 mb-2">
+                                    @if ($company->website)
+                                        <a href="{{ \Illuminate\Support\Str::startsWith($company->website, ['http://', 'https://']) ? $company->website : 'https://' . $company->website }}" target="_blank" rel="noopener noreferrer">{{ $company->website }}</a>
+                                    @else
+                                        -
+                                    @endif
+                                </dd>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="row">
+                                <dt class="col-md-2 text-muted fw-normal">Address</dt>
+                                <dd class="col-md-10 mb-2 text-break">{{ $company->address ?: '-' }}</dd>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="row">
+                                <dt class="col-md-2 text-muted fw-normal">Description</dt>
+                                <dd class="col-md-10 mb-0 text-break">{{ $company->description ?: '-' }}</dd>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -64,7 +111,7 @@
         <div class="col-12">
             <div class="panel panel-inverse">
                 <div class="panel-heading">
-                    <h4 class="panel-title">Jobs at {{$company->name}}</h4>
+                    <h4 class="panel-title">Jobs at {{ $company->name }}</h4>
                     <div class="panel-heading-btn">
                         <span class="badge bg-blue">{{ $company->jobs->count() }} Jobs</span>
                     </div>
