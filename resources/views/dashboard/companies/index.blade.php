@@ -43,8 +43,7 @@
                 <!-- END alert -->
                 <!-- BEGIN panel-body -->
                 <div class="panel-body">
-                    <div class="table-responsive w-100" style="overflow-x: auto;">
-                    <table style="width: 100%; min-width: 1100px;" id="data-table-companies" class="table table-striped table-bordered align-middle text-nowrap">
+                    <table style="width: 100%;" id="data-table-companies" class="table table-striped table-bordered align-middle text-nowrap">
                         <thead>
                             <tr>
                                 <th width="1%">No</th>
@@ -64,7 +63,6 @@
                             {{-- Data diisi oleh DataTables (server-side) --}}
                         </tbody>
                     </table>
-                    </div>
                 </div>
                 <!-- END hljs-wrapper -->
             </div>
@@ -88,6 +86,8 @@ $(function () {
         processing: true,
         serverSide: true,
         searching: true,
+        scrollX: true,
+        autoWidth: false,
         dom: '<"row"<"col-sm-5"B><"col-sm-7"fr>>t<"row"<"col-sm-5"i><"col-sm-7"p>>',
         buttons: [
             {
