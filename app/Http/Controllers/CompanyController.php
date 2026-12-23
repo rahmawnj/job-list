@@ -34,6 +34,7 @@ class CompanyController extends Controller
                     $q->where('name', 'like', "%{$search}%")
                       ->orWhere('email', 'like', "%{$search}%")
                       ->orWhere('phone', 'like', "%{$search}%")
+                      ->orWhere('account_executive_name', 'like', "%{$search}%")
                       ->orWhere('pic_name', 'like', "%{$search}%")
                       ->orWhere('pic_phone', 'like', "%{$search}%")
                       ->orWhere('pic_position', 'like', "%{$search}%")
@@ -146,6 +147,7 @@ class CompanyController extends Controller
             'name' => 'required',
             'website' => 'required',
             'show' => 'required',
+            'account_executive_name' => 'nullable|string|max:255',
             'pic_name' => 'nullable|string|max:255',
             'pic_phone' => 'nullable|string|max:30',
             'pic_position' => 'nullable|in:Staff,SPV,Manager',
@@ -206,6 +208,10 @@ class CompanyController extends Controller
             'name' => 'required',
             'website' => 'required',
             'show' => 'required',
+            'account_executive_name' => 'nullable|string|max:255',
+            'pic_name' => 'nullable|string|max:255',
+            'pic_phone' => 'nullable|string|max:30',
+            'pic_position' => 'nullable|in:Staff,SPV,Manager',
             'logo' => 'image|file|max:2048'
         ]);
         $validatedData['email'] = $request->email;
