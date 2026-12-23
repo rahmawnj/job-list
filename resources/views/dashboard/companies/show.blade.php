@@ -61,19 +61,19 @@
                         </div>
                         <div class="col-md-6">
                             <div class="row">
-                                <dt class="col-sm-4 text-muted fw-normal">Nama PIC / HRD</dt>
+                                <dt class="col-sm-4 text-muted fw-normal">PIC / HRD Name</dt>
                                 <dd class="col-sm-8 mb-2">{{ $company->pic_name ?: '-' }}</dd>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="row">
-                                <dt class="col-sm-4 text-muted fw-normal">Jabatan PIC</dt>
+                                <dt class="col-sm-4 text-muted fw-normal">PIC Position</dt>
                                 <dd class="col-sm-8 mb-2">{{ $company->pic_position ?: '-' }}</dd>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="row">
-                                <dt class="col-sm-4 text-muted fw-normal">No. Telepon PIC</dt>
+                                <dt class="col-sm-4 text-muted fw-normal">PIC Phone</dt>
                                 <dd class="col-sm-8 mb-2">{{ $company->pic_phone ?: '-' }}</dd>
                             </div>
                         </div>
