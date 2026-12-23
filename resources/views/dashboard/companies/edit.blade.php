@@ -83,7 +83,7 @@
                                 </div>
 
                                 <div class="col-md-4">
-                                    <label class="form-label" for="pic_name">Nama PIC / HRD Perusahaan</label>
+                                    <label class="form-label" for="pic_name">Nama PIC / HRD</label>
                                     <input class="form-control" type="text" name="pic_name" id="pic_name" value="{{ old('pic_name', $company->pic_name) }}">
                                     @error('pic_name')<span class="text-sm text-danger">{{ $message }}</span>@enderror
                                 </div>
