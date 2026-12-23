@@ -115,7 +115,7 @@ $(function () {
             {
                 data: 'no',
                 name: 'id',
-                orderable: false,
+                orderable: true,
                 searchable: false,
                 className: 'fw-bold text-inverse',
                 width: '1%'
