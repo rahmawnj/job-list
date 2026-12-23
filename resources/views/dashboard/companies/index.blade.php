@@ -43,10 +43,10 @@
                 <!-- END alert -->
                 <!-- BEGIN panel-body -->
                 <div class="panel-body">
-                    <table style="width: 100%;" id="data-table-companies" class="table table-striped table-bordered align-middle text-nowrap">
+                    <div class="table-responsive">
+                    <table id="data-table-companies" class="table table-striped table-bordered align-middle text-nowrap w-100">
                         <thead>
                             <tr>
-                                <th width="1%" data-orderable="false" aria-label="Detail"></th>
                                 <th width="1%">No</th>
                                 <th width="1%" data-orderable="false">Logo</th>
                                 <th class="text-nowrap">Company Name</th>
@@ -64,6 +64,7 @@
                             {{-- Data diisi oleh DataTables (server-side) --}}
                         </tbody>
                     </table>
+                    </div>
                 </div>
                 <!-- END hljs-wrapper -->
             </div>
@@ -90,13 +91,7 @@ $(function () {
         processing: true,
         serverSide: true,
         searching: true,
-        responsive: isMobile ? {
-            details: {
-                type: 'column',
-                target: 0
-            }
-        } : false,
-        scrollX: !isMobile,
+        responsive: true,
         autoWidth: false,
         dom: '<"row"<"col-sm-5"B><"col-sm-7"fr>>t<"row"<"col-sm-5"i><"col-sm-7"p>>',
         buttons: [
@@ -106,98 +101,7 @@ $(function () {
                 title: 'Companies',
                 filename: 'companies',
                 exportOptions: {
-                    columns: [1, 3, 4, 5, 6, 7, 8, 9],
-                    orthogonal: 'export',
-                    modifier: {
-                        search: 'applied',
-                        order: 'applied',
-                        page: 'all'
-                    }
-                },
-                action: function (e, dt, button, config) {
-                    var excelAction = $.fn.dataTable.ext.buttons.excelHtml5.action;
-                    var buttonContext = this;
-                    var requestData = $.extend(true, {}, dt.ajax.params());
-
-                    // Ambil semua data hasil filter/sort melalui request terpisah.
-                    // Instance DataTables yang tampil tidak disentuh, jadi halaman dan pagination tetap.
-                    requestData.export_all = 1;
-                    requestData.start = 0;
-                    requestData.length = -1;
-
-                    $(button).addClass('disabled');
-
-                    $.ajax({
-                        url: '/dashboard/companies',
-                        type: 'GET',
-                        data: requestData,
-                        dataType: 'json'
-                    }).done(function (response) {
-                        var exportTableElement = $('<table><thead><tr>' +
-                            '<th>No</th><th>Company Name</th><th>Email</th><th>No. HP Perusahaan</th><th>Account Executive</th><th>PIC / HRD</th><th>Jabatan PIC</th><th>No. HP PIC</th><th>Jobs</th>' +
-                            '</tr></thead><tbody></tbody></table>').appendTo('body');
-
-                        var exportTable = exportTableElement.DataTable({
-                            data: response.data || [],
-                            columns: [
-                                { data: 'no' },
-                                { data: 'name' },
-                                { data: 'email' },
-                                { data: 'phone' },
-                                { data: 'account_executive_name' },
-                                { data: 'pic_name' },
-                                { data: 'pic_position' },
-                                { data: 'pic_phone' },
-                                { data: 'jobs_count' }
-                            ],
-                            paging: false,
-                            searching: false,
-                            ordering: false,
-                            info: false,
-                            dom: 't'
-                        });
-
-                        var exportConfig = $.extend(true, {}, config, {
-                            exportOptions: {
-                                columns: [0, 1, 2, 3, 4, 5, 6, 7, 8],
-                                orthogonal: 'export',
-                                modifier: {
-                                    search: 'none',
-                                    order: 'applied',
-                                    page: 'all'
-                                }
-                            }
-                        });
-
-                        excelAction.call(buttonContext, e, exportTable, button, exportConfig);
-                        exportTable.destroy();
-                        exportTableElement.remove();
-                    }).fail(function (xhr) {
-                        console.error('Companies export failed', xhr.status, xhr.responseText);
-                        alert('Gagal mengunduh data companies. Silakan coba lagi.');
-                    }).always(function () {
-                        $(button).removeClass('disabled');
-                    });
-                }
-            }
-        ],
-        ajax: {
-            url: '/dashboard/companies',
-            type: 'GET',
-            headers: { 'X-Requested-With': 'XMLHttpRequest' },
-            error: function (xhr) {
-                console.error('DataTables AJAX error', xhr.status, xhr.responseText);
-            }
-        },
-        columns: [
-            {
-                data: null,
-                className: 'dtr-control',
-                orderable: false,
-                searchable: false,
-                defaultContent: '',
-                width: '1%'
-            },
+                    columns: [
             {
                 data: 'no',
                 name: 'id',
@@ -247,7 +151,7 @@ $(function () {
                 }
             }
         ],
-        order: [[1, 'desc']],
+        order: [[0, 'desc']],
         pageLength: 10,
         lengthMenu: [10, 25, 50, 100],
         language: {
