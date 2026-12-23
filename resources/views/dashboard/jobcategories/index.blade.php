@@ -46,6 +46,7 @@
                     <table style="width: 100%;" id="data-table-jobcategories" class="table table-striped table-bordered align-middle">
                         <thead>
                             <tr>
+                                <th width="1%" data-orderable="false" aria-label="Detail"></th>
                                 <th width="1%">No</th>
                                 <th>Name</th>
                                 <th class="text-nowrap">slug</th>
@@ -102,12 +103,19 @@ $(function () {
         },
         columns: [
             {
+                data: null,
+                className: 'dtr-control',
+                orderable: false,
+                searchable: false,
+                defaultContent: '',
+                width: '1%'
+            },
+            {
                 data: 'no',
                 name: 'id',
-                orderable: true,
-                searchable: false,
-                className: 'fw-bold text-inverse dtr-control',
                 orderable: false,
+                searchable: false,
+                className: 'fw-bold text-inverse',
                 width: '1%'
             },
             { data: 'name', name: 'name' },
@@ -143,7 +151,7 @@ $(function () {
                 }
             }
         ],
-        order: [[0, 'desc']],
+        order: [[1, 'desc']],
         pageLength: 10,
         lengthMenu: [10, 25, 50, 100],
         language: {
