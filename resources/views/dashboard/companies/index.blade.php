@@ -86,7 +86,12 @@ $(function () {
         processing: true,
         serverSide: true,
         searching: true,
-        scrollX: true,
+        responsive: {
+            details: {
+                type: 'column',
+                target: 0
+            }
+        },
         autoWidth: false,
         dom: '<"row"<"col-sm-5"B><"col-sm-7"fr>>t<"row"<"col-sm-5"i><"col-sm-7"p>>',
         buttons: [
@@ -185,7 +190,8 @@ $(function () {
                 name: 'id',
                 orderable: true,
                 searchable: false,
-                className: 'fw-bold text-inverse',
+                className: 'fw-bold text-inverse dtr-control',
+                orderable: false,
                 width: '1%'
             },
             {
