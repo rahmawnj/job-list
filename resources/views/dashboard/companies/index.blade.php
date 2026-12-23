@@ -97,17 +97,63 @@ $(function () {
         dom: '<"row"<"col-sm-5"B><"col-sm-7"fr>>t<"row"<"col-sm-5"i><"col-sm-7"p>>',
         buttons: [
             {
-                extend: 'excelHtml5',
+                text: '<i class="fa fa-file-excel"></i> Excel',
                 className: 'btn-sm',
-                title: 'Companies',
-                filename: 'companies',
-                exportOptions: {
-                    columns: [0, 2, 3, 4, 5, 6, 7, 8],
-                    modifier: {
-                        search: 'applied',
-                        order: 'applied',
-                        page: 'current'
-                    }
+                action: function (e, dt, button, config) {
+                    var requestData = $.extend(true, {}, dt.ajax.params());
+                    requestData.export_all = 1;
+                    requestData.start = 0;
+                    requestData.length = -1;
+
+                    $.ajax({
+                        url: dt.ajax.url(),
+                        type: 'GET',
+                        data: requestData,
+                        success: function (response) {
+                            var exportRows = response.data || [];
+                            var tempTable = $('<table><thead><tr>' +
+                                '<th>No</th><th>Company Name</th><th>Email</th><th>No. HP Perusahaan</th>' +
+                                '<th>Account Executive</th><th>PIC / HRD</th><th>Jabatan PIC</th><th>No. HP PIC</th>' +
+                                '</tr></thead><tbody></tbody></table>').appendTo('body').hide();
+
+                            var excelData = exportRows.map(function (row, index) {
+                                return [
+                                    index + 1,
+                                    row.name || '',
+                                    row.email || '',
+                                    row.phone || '',
+                                    row.account_executive_name || '',
+                                    row.pic_name || '',
+                                    row.pic_position || '',
+                                    row.pic_phone || ''
+                                ];
+                            });
+
+                            var exportTable = tempTable.DataTable({
+                                data: excelData,
+                                paging: false,
+                                searching: false,
+                                info: false,
+                                ordering: false,
+                                dom: 'B',
+                                buttons: [{
+                                    extend: 'excelHtml5',
+                                    title: 'Companies',
+                                    filename: 'companies',
+                                    className: 'd-none'
+                                }]
+                            });
+
+                            exportTable.button(0).trigger();
+                            setTimeout(function () {
+                                exportTable.destroy();
+                                tempTable.remove();
+                            }, 1000);
+                        },
+                        error: function () {
+                            alert('Gagal mengekspor data perusahaan. Silakan coba lagi.');
+                        }
+                    });
                 }
             }
         ],
