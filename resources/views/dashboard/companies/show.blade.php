@@ -61,6 +61,12 @@
                         </div>
                         <div class="col-md-6">
                             <div class="row">
+                                <dt class="col-sm-4 text-muted fw-normal">Account Executive</dt>
+                                <dd class="col-sm-8 mb-2">{{ $company->account_executive_name ?: '-' }}</dd>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row">
                                 <dt class="col-sm-4 text-muted fw-normal">PIC / HRD Name</dt>
                                 <dd class="col-sm-8 mb-2">{{ $company->pic_name ?: '-' }}</dd>
                             </div>
