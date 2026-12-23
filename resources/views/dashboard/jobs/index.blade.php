@@ -1,5 +1,81 @@
 @extends('dashboard._layout.main')
 
+
+@push('page-css')
+<style>
+    /* Keep the Jobs table header, toolbar and pagination in one visual system. */
+    #content .breadcrumb {
+        margin-bottom: 12px;
+    }
+
+    #content > .page-header {
+        margin-bottom: 20px;
+    }
+
+    #content .panel.panel-inverse {
+        border: 1px solid rgba(52, 143, 226, .14);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    #content .panel.panel-inverse > .panel-heading {
+        background: var(--bs-primary, #348fe2);
+        color: #fff;
+        border: 0;
+        padding: 14px 18px;
+    }
+
+    #content .panel.panel-inverse > .panel-heading .panel-title {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    #data-table-jobs thead th {
+        background: color-mix(in srgb, var(--bs-primary, #348fe2) 9%, #fff);
+        color: #263445;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    #data-table-jobs_wrapper .dataTables_filter,
+    #data-table-jobs_wrapper .dataTables_length {
+        margin-bottom: 12px;
+    }
+
+    #data-table-jobs_wrapper .dataTables_info,
+    #data-table-jobs_wrapper .dataTables_paginate {
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    #data-table-jobs_wrapper .dataTables_paginate .paginate_button.current,
+    #data-table-jobs_wrapper .dataTables_paginate .paginate_button.current:hover {
+        color: #fff !important;
+        background: var(--bs-primary, #348fe2) !important;
+        border: 1px solid var(--bs-primary, #348fe2) !important;
+        box-shadow: none !important;
+    }
+
+    #data-table-jobs_wrapper .dataTables_paginate .paginate_button:hover {
+        color: var(--bs-primary, #348fe2) !important;
+        background: color-mix(in srgb, var(--bs-primary, #348fe2) 10%, #fff) !important;
+        border-color: transparent !important;
+    }
+
+    @media (max-width: 767.98px) {
+        #data-table-jobs_wrapper .dataTables_info {
+            text-align: center;
+        }
+
+        #data-table-jobs_wrapper .dataTables_paginate {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+        }
+    }
+</style>
+@endpush
+
 @section('container')
 
     <!-- BEGIN breadcrumb -->
