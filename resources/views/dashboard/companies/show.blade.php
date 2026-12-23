@@ -40,71 +40,77 @@
                         </div>
                     </div>
 
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <div class="row">
-                                <dt class="col-sm-4 text-muted fw-normal">Company Name</dt>
-                                <dd class="col-sm-8 mb-2">{{ $company->name ?: '-' }}</dd>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="row">
-                                <dt class="col-sm-4 text-muted fw-normal">Email</dt>
-                                <dd class="col-sm-8 mb-2">{{ $company->email ?: '-' }}</dd>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="row">
-                                <dt class="col-sm-4 text-muted fw-normal">Company Phone</dt>
-                                <dd class="col-sm-8 mb-2">{{ $company->phone ?: '-' }}</dd>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="row">
-                                <dt class="col-sm-4 text-muted fw-normal">Account Executive</dt>
-                                <dd class="col-sm-8 mb-2">{{ $company->account_executive_name ?: '-' }}</dd>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="row">
-                                <dt class="col-sm-4 text-muted fw-normal">PIC / HRD Name</dt>
-                                <dd class="col-sm-8 mb-2">{{ $company->pic_name ?: '-' }}</dd>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="row">
-                                <dt class="col-sm-4 text-muted fw-normal">PIC Position</dt>
-                                <dd class="col-sm-8 mb-2">{{ $company->pic_position ?: '-' }}</dd>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="row">
-                                <dt class="col-sm-4 text-muted fw-normal">PIC Phone</dt>
-                                <dd class="col-sm-8 mb-2">{{ $company->pic_phone ?: '-' }}</dd>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="row">
-                                <dt class="col-sm-4 text-muted fw-normal">Website</dt>
-                                <dd class="col-sm-8 mb-2">
-                                    @if ($company->website)
-                                        <a href="{{ \Illuminate\Support\Str::startsWith($company->website, ['http://', 'https://']) ? $company->website : 'https://' . $company->website }}" target="_blank" rel="noopener noreferrer">{{ $company->website }}</a>
-                                    @else
-                                        -
-                                    @endif
-                                </dd>
-                            </div>
-                        </div>
+                    <div class="row g-4">
                         <div class="col-12">
-                            <div class="row">
-                                <dt class="col-md-2 text-muted fw-normal">Address</dt>
-                                <dd class="col-md-10 mb-2 text-break">{{ $company->address ?: '-' }}</dd>
+                            <h5 class="fw-bold mb-3">Company Details</h5>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="text-muted small">Company Name</div>
+                                    <div class="fw-semibold">{{ $company->name ?: '-' }}</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="text-muted small">Company Email</div>
+                                    <div class="fw-semibold text-break">{{ $company->email ?: '-' }}</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="text-muted small">Company Phone</div>
+                                    <div class="fw-semibold">{{ $company->phone ?: '-' }}</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="text-muted small">Website</div>
+                                    <div class="fw-semibold text-break">
+                                        @if ($company->website)
+                                            <a href="{{ \\Illuminate\\Support\\Str::startsWith($company->website, ['http://', 'https://']) ? $company->website : 'https://' . $company->website }}" target="_blank" rel="noopener noreferrer">{{ $company->website }}</a>
+                                        @else
+                                            -
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="text-muted small">Address</div>
+                                    <div class="text-break">{{ $company->address ?: '-' }}</div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="text-muted small">Description</div>
+                                    <div class="text-break">{{ $company->description ?: '-' }}</div>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-12">
-                            <div class="row">
-                                <dt class="col-md-2 text-muted fw-normal">Description</dt>
-                                <dd class="col-md-10 mb-0 text-break">{{ $company->description ?: '-' }}</dd>
+
+                        <div class="col-12"><hr class="my-0"></div>
+
+                        <div class="col-md-6">
+                            <div class="h-100 p-3 border rounded">
+                                <div class="d-flex align-items-center gap-2 mb-3">
+                                    <span class="badge bg-primary">INTERNAL</span>
+                                    <h5 class="fw-bold mb-0">Account Executive</h5>
+                                </div>
+                                <div class="text-muted small mb-1">PIC dari pihak TopTalent</div>
+                                <div class="fs-5 fw-semibold">{{ $company->account_executive_name ?: '-' }}</div>
+                                <small class="text-muted">AE yang membawa dan menangani perusahaan dari pihak TopTalent.</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="h-100 p-3 border rounded">
+                                <div class="d-flex align-items-center gap-2 mb-3">
+                                    <span class="badge bg-info">CLIENT</span>
+                                    <h5 class="fw-bold mb-0">PIC / HRD Client</h5>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="text-muted small mb-1">Nama PIC</div>
+                                    <div class="fs-5 fw-semibold">{{ $company->pic_name ?: '-' }}</div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-sm-6">
+                                        <div class="text-muted small mb-1">Jabatan PIC</div>
+                                        <div class="fw-semibold">{{ $company->pic_position ?: '-' }}</div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="text-muted small mb-1">Nomor HP PIC</div>
+                                        <div class="fw-semibold">{{ $company->pic_phone ?: '-' }}</div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
