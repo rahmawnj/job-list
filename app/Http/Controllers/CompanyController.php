@@ -206,9 +206,6 @@ class CompanyController extends Controller
             'name' => 'required',
             'website' => 'required',
             'show' => 'required',
-            'pic_name' => 'nullable|string|max:255',
-            'pic_phone' => 'nullable|string|max:30',
-            'pic_position' => 'nullable|in:Staff,SPV,Manager',
             'logo' => 'image|file|max:2048'
         ]);
         $validatedData['email'] = $request->email;
