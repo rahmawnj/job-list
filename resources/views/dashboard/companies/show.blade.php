@@ -81,9 +81,9 @@
 
                         <div class="col-md-6">
                             <div class="h-100 p-3 border rounded">
-                                <div class="d-flex align-items-center gap-2 mb-3">
-                                    <span class="badge bg-primary">INTERNAL</span>
+                                <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
                                     <h5 class="fw-bold mb-0">Account Executive</h5>
+                                    <span class="badge bg-primary">INTERNAL</span>
                                 </div>
                                 <div class="fs-5 fw-semibold">{{ $company->account_executive_name ?: '-' }}</div>
                             </div>
@@ -91,9 +91,9 @@
 
                         <div class="col-md-6">
                             <div class="h-100 p-3 border rounded">
-                                <div class="d-flex align-items-center gap-2 mb-3">
-                                    <span class="badge bg-info">CLIENT</span>
+                                <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
                                     <h5 class="fw-bold mb-0">PIC / HRD Client</h5>
+                                    <span class="badge bg-info">CLIENT</span>
                                 </div>
                                 <div class="mb-3">
                                     <div class="text-muted small mb-1">Nama PIC</div>
