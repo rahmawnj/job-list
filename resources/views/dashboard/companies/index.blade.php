@@ -79,13 +79,10 @@
 @push('scripts')
 <script>
 $(function () {
-    if (!$.fn.dataTable) {
+    if (!$.fn.DataTable) {
         console.error('DataTables library belum dimuat.');
         return;
     }
-
-    // Mobile: expandable row. Desktop/tablet: horizontal scroll on the table.
-    var isMobile = window.matchMedia('(max-width: 767.98px)').matches;
 
     var table = $('#data-table-companies').DataTable({
         processing: true,
@@ -93,6 +90,10 @@ $(function () {
         searching: true,
         responsive: true,
         autoWidth: false,
+        ajax: {
+            url: window.location.href,
+            type: 'GET'
+        },
         dom: '<"row"<"col-sm-5"B><"col-sm-7"fr>>t<"row"<"col-sm-5"i><"col-sm-7"p>>',
         buttons: [
             {
@@ -101,7 +102,16 @@ $(function () {
                 title: 'Companies',
                 filename: 'companies',
                 exportOptions: {
-                    columns: [
+                    columns: [0, 2, 3, 4, 5, 6, 7, 8],
+                    modifier: {
+                        search: 'applied',
+                        order: 'applied',
+                        page: 'current'
+                    }
+                }
+            }
+        ],
+        columns: [
             {
                 data: 'no',
                 name: 'id',
@@ -112,21 +122,22 @@ $(function () {
             },
             {
                 data: 'logo',
+                name: 'logo',
                 orderable: false,
                 searchable: false,
                 render: function (data) {
                     return '<figure class="m-auto d-flex justify-content-center rounded" style="width:50px; overflow:hidden;">' +
-                           '<img class="h-50px my-n1 mx-n1" src="' + data + '" alt="">' +
-                           '</figure>';
+                        '<img class="h-50px my-n1 mx-n1" src="' + data + '" alt="">' +
+                        '</figure>';
                 }
             },
-            { data: 'name',  name: 'name'  },
-            { data: 'email', name: 'email', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
-            { data: 'phone', name: 'phone', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
-            { data: 'account_executive_name', name: 'account_executive_name', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
-            { data: 'pic_name', name: 'pic_name', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
-            { data: 'pic_position', name: 'pic_position', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
-            { data: 'pic_phone', name: 'pic_phone', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
+            { data: 'name', name: 'name' },
+            { data: 'email', name: 'email', render: function (data) { return data && String(data).trim() !== '' ? data : '-'; } },
+            { data: 'phone', name: 'phone', render: function (data) { return data && String(data).trim() !== '' ? data : '-'; } },
+            { data: 'account_executive_name', name: 'account_executive_name', render: function (data) { return data && String(data).trim() !== '' ? data : '-'; } },
+            { data: 'pic_name', name: 'pic_name', render: function (data) { return data && String(data).trim() !== '' ? data : '-'; } },
+            { data: 'pic_position', name: 'pic_position', render: function (data) { return data && String(data).trim() !== '' ? data : '-'; } },
+            { data: 'pic_phone', name: 'pic_phone', render: function (data) { return data && String(data).trim() !== '' ? data : '-'; } },
             {
                 data: 'jobs_count',
                 name: 'jobs_count',
@@ -155,31 +166,35 @@ $(function () {
         pageLength: 10,
         lengthMenu: [10, 25, 50, 100],
         language: {
-            processing: "Memuat...",
-            search: "Cari:",
-            lengthMenu: "Tampilkan _MENU_ data",
-            info: "Menampilkan _START_ - _END_ dari _TOTAL_",
-            infoEmpty: "Menampilkan 0 dari 0",
-            zeroRecords: "Tidak ada data",
-            paginate: { previous: "Prev", next: "Next" }
+            processing: 'Memuat...',
+            search: 'Cari:',
+            lengthMenu: 'Tampilkan _MENU_ data',
+            info: 'Menampilkan _START_ - _END_ dari _TOTAL_',
+            infoEmpty: 'Menampilkan 0 dari 0',
+            infoFiltered: '(difilter dari _MAX_ total)',
+            zeroRecords: 'Tidak ada data',
+            emptyTable: 'Belum ada data perusahaan',
+            paginate: { previous: 'Prev', next: 'Next' }
         }
     });
 
-    // Konfirmasi hapus tetap pakai SweetAlert yang sudah ada di layout
     $('#data-table-companies').on('submit', '.btn-del-form', function (e) {
         e.preventDefault();
         var form = this;
-        swal({
-            title: "Peringatan!",
-            text: "Yakin akan dihapus?",
-            icon: "warning",
-            buttons: true,
-            dangerMode: true,
-        }).then(function (result) {
-            if (result) { form.submit(); }
-        });
+        if (typeof swal === 'function') {
+            swal({
+                title: 'Peringatan!',
+                text: 'Yakin akan dihapus?',
+                icon: 'warning',
+                buttons: true,
+                dangerMode: true
+            }).then(function (confirmed) {
+                if (confirmed) form.submit();
+            });
+        } else if (confirm('Yakin akan dihapus?')) {
+            form.submit();
+        }
     });
 });
 </script>
 @endpush
-
