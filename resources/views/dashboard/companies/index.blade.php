@@ -43,7 +43,8 @@
                 <!-- END alert -->
                 <!-- BEGIN panel-body -->
                 <div class="panel-body">
-                    <table style="width: 100%;" id="data-table-companies" class="table table-striped table-bordered align-middle">
+                    <div class="table-responsive w-100" style="overflow-x: auto;">
+                    <table style="width: 100%; min-width: 1100px;" id="data-table-companies" class="table table-striped table-bordered align-middle text-nowrap">
                         <thead>
                             <tr>
                                 <th width="1%">No</th>
@@ -63,6 +64,7 @@
                             {{-- Data diisi oleh DataTables (server-side) --}}
                         </tbody>
                     </table>
+                    </div>
                 </div>
                 <!-- END hljs-wrapper -->
             </div>
