@@ -46,13 +46,14 @@
                 <!-- END alert -->
                 <!-- BEGIN panel-body -->
                 <div class="panel-body">
-                    <table style="width: 100%;" id="data-table-buttons" class="table table-striped table-bordered align-middle">
+                    <div class="table-responsive">
+                    <table style="width: 100%;" id="data-table-locations" class="table table-striped table-bordered align-middle">
                         <thead>
                             <tr>
-                                <th width="1%"></th>
+                                <th width="1%">No</th>
                                 <th>Name</th>
                                 <th class="text-nowrap">jobs</th>
-                                <th class="text-nowrap"></th>
+                                <th class="text-nowrap">Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -74,6 +75,7 @@
                         @endforeach
                         </tbody>
                     </table>
+                    </div>
                 </div>
                 <!-- END hljs-wrapper -->
             </div>
@@ -82,3 +84,25 @@
         <!-- END col-10 -->
     </div>
 @endsection
+
+@push('scripts')
+<script>
+$(function () {
+    $('#data-table-locations').DataTable({
+        responsive: true,
+        autoWidth: false,
+        dom: '<"row"<"col-sm-12"f>>t<"row"<"col-sm-5"i><"col-sm-7"p>>',
+        language: {
+            search: 'Cari:',
+            lengthMenu: 'Tampilkan _MENU_ data',
+            info: 'Menampilkan _START_ - _END_ dari _TOTAL_',
+            infoEmpty: 'Menampilkan 0 dari 0',
+            infoFiltered: '(difilter dari _MAX_ total)',
+            zeroRecords: 'Tidak ada data yang cocok',
+            emptyTable: 'Belum ada data lokasi',
+            paginate: { previous: 'Prev', next: 'Next' }
+        }
+    });
+});
+</script>
+@endpush
