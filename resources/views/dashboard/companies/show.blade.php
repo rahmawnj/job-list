@@ -85,9 +85,7 @@
                                     <span class="badge bg-primary">INTERNAL</span>
                                     <h5 class="fw-bold mb-0">Account Executive</h5>
                                 </div>
-                                <div class="text-muted small mb-1">PIC dari pihak TopTalent</div>
                                 <div class="fs-5 fw-semibold">{{ $company->account_executive_name ?: '-' }}</div>
-                                <small class="text-muted">AE yang membawa dan menangani perusahaan dari pihak TopTalent.</small>
                             </div>
                         </div>
 
