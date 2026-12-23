@@ -78,6 +78,16 @@
                                 </div>
 
                                 <div class="col-12">
+                                    <h5 class="mb-0 mt-2">Account Executive TopTalent</h5>
+                                    <hr class="mt-2 mb-0">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label" for="account_executive_name">Nama Account Executive</label>
+                                    <input class="form-control" type="text" name="account_executive_name" id="account_executive_name" value="{{ old('account_executive_name', $company->account_executive_name) }}">
+                                    @error('account_executive_name')<span class="text-sm text-danger">{{ $message }}</span>@enderror
+                                </div>
+
+                                <div class="col-12">
                                     <h5 class="mb-0 mt-2">Kontak PIC / HRD</h5>
                                     <hr class="mt-2 mb-0">
                                 </div>
