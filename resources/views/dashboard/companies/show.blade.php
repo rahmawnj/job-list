@@ -60,7 +60,7 @@
                                     <div class="text-muted small">Website</div>
                                     <div class="fw-semibold text-break">
                                         @if ($company->website)
-                                            <a href="{{ \\Illuminate\\Support\\Str::startsWith($company->website, ['http://', 'https://']) ? $company->website : 'https://' . $company->website }}" target="_blank" rel="noopener noreferrer">{{ $company->website }}</a>
+                                            <a href="{{ \Illuminate\Support\Str::startsWith($company->website, ['http://', 'https://']) ? $company->website : 'https://' . $company->website }}" target="_blank" rel="noopener noreferrer">{{ $company->website }}</a>
                                         @else
                                             -
                                         @endif
