@@ -42,6 +42,20 @@
         margin-bottom: 12px;
     }
 
+
+    #data-table-jobs_wrapper > .row:last-child {
+        margin-top: 8px;
+        padding: 8px 10px;
+        background: color-mix(in srgb, var(--bs-primary, #348fe2) 8%, #fff);
+        border-top: 1px solid color-mix(in srgb, var(--bs-primary, #348fe2) 18%, #fff);
+        border-radius: 0 0 6px 6px;
+        color: #263445;
+    }
+
+    #data-table-jobs_wrapper .dataTables_info {
+        color: #526174;
+    }
+
     #data-table-jobs_wrapper .dataTables_info,
     #data-table-jobs_wrapper .dataTables_paginate {
         padding-top: 14px;
