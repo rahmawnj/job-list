@@ -51,6 +51,7 @@
                                 <th class="text-nowrap">Company Name</th>
                                 <th class="text-nowrap">Email</th>
                                 <th class="text-nowrap">No. HP Perusahaan</th>
+                                <th class="text-nowrap">Account Executive</th>
                                 <th class="text-nowrap">PIC / HRD</th>
                                 <th class="text-nowrap">Jabatan PIC</th>
                                 <th class="text-nowrap">No. HP PIC</th>
@@ -121,7 +122,7 @@ $(function () {
                         dataType: 'json'
                     }).done(function (response) {
                         var exportTableElement = $('<table><thead><tr>' +
-                            '<th>No</th><th>Company Name</th><th>Email</th><th>No. HP Perusahaan</th><th>PIC / HRD</th><th>Jabatan PIC</th><th>No. HP PIC</th><th>Jobs</th>' +
+                            '<th>No</th><th>Company Name</th><th>Email</th><th>No. HP Perusahaan</th><th>Account Executive</th><th>PIC / HRD</th><th>Jabatan PIC</th><th>No. HP PIC</th><th>Jobs</th>' +
                             '</tr></thead><tbody></tbody></table>').appendTo('body');
 
                         var exportTable = exportTableElement.DataTable({
@@ -131,6 +132,7 @@ $(function () {
                                 { data: 'name' },
                                 { data: 'email' },
                                 { data: 'phone' },
+                                { data: 'account_executive_name' },
                                 { data: 'pic_name' },
                                 { data: 'pic_position' },
                                 { data: 'pic_phone' },
@@ -145,7 +147,7 @@ $(function () {
 
                         var exportConfig = $.extend(true, {}, config, {
                             exportOptions: {
-                                columns: [0, 1, 2, 3, 4, 5, 6, 7],
+                                columns: [0, 1, 2, 3, 4, 5, 6, 7, 8],
                                 orthogonal: 'export',
                                 modifier: {
                                     search: 'none',
@@ -197,6 +199,7 @@ $(function () {
             { data: 'name',  name: 'name'  },
             { data: 'email', name: 'email', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
             { data: 'phone', name: 'phone', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
+            { data: 'account_executive_name', name: 'account_executive_name', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
             { data: 'pic_name', name: 'pic_name', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
             { data: 'pic_position', name: 'pic_position', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
             { data: 'pic_phone', name: 'pic_phone', render: function (d) { return d && String(d).trim() !== '' ? d : '-'; } },
