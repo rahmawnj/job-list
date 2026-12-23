@@ -79,10 +79,21 @@ $(function () {
         return;
     }
 
+    // Mobile: expandable row. Desktop/tablet: horizontal scroll on the table.
+    var isMobile = window.matchMedia('(max-width: 767.98px)').matches;
+
     var table = $('#data-table-jobs').DataTable({
         processing: true,
         serverSide: true,
         searching: true,
+        responsive: isMobile ? {
+            details: {
+                type: 'column',
+                target: 0
+            }
+        } : false,
+        scrollX: !isMobile,
+        autoWidth: false,
         ajax: {
             url: '/dashboard/jobs',
             type: 'GET',
@@ -97,7 +108,8 @@ $(function () {
                 name: 'id',
                 orderable: true,
                 searchable: false,
-                className: 'fw-bold text-inverse',
+                className: 'fw-bold text-inverse dtr-control',
+                orderable: false,
                 width: '1%'
             },
             {
