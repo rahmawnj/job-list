@@ -43,10 +43,10 @@
                 <!-- END alert -->
                 <!-- BEGIN panel-body -->
                 <div class="panel-body">
-                    <table style="width: 100%;" id="data-table-jobcategories" class="table table-striped table-bordered align-middle">
+                    <div class="table-responsive">
+                    <table id="data-table-jobcategories" class="table table-striped table-bordered align-middle w-100">
                         <thead>
                             <tr>
-                                <th width="1%" data-orderable="false" aria-label="Detail"></th>
                                 <th width="1%">No</th>
                                 <th>Name</th>
                                 <th class="text-nowrap">slug</th>
@@ -59,6 +59,7 @@
                             {{-- Data diisi oleh DataTables (server-side) --}}
                         </tbody>
                     </table>
+                    </div>
                 </div>
                 <!-- END hljs-wrapper -->
             </div>
@@ -85,13 +86,7 @@ $(function () {
         processing: true,
         serverSide: true,
         searching: true,
-        responsive: isMobile ? {
-            details: {
-                type: 'column',
-                target: 0
-            }
-        } : false,
-        scrollX: !isMobile,
+        responsive: true,
         autoWidth: false,
         ajax: {
             url: '/dashboard/jobcategories',
@@ -102,14 +97,6 @@ $(function () {
             }
         },
         columns: [
-            {
-                data: null,
-                className: 'dtr-control',
-                orderable: false,
-                searchable: false,
-                defaultContent: '',
-                width: '1%'
-            },
             {
                 data: 'no',
                 name: 'id',
@@ -151,7 +138,7 @@ $(function () {
                 }
             }
         ],
-        order: [[1, 'desc']],
+        order: [[0, 'desc']],
         pageLength: 10,
         lengthMenu: [10, 25, 50, 100],
         language: {
