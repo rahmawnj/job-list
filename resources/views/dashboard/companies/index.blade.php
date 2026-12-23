@@ -82,16 +82,20 @@ $(function () {
         return;
     }
 
+    // Mobile: expandable row. Desktop/tablet: horizontal scroll on the table.
+    var isMobile = window.matchMedia('(max-width: 767.98px)').matches;
+
     var table = $('#data-table-companies').DataTable({
         processing: true,
         serverSide: true,
         searching: true,
-        responsive: {
+        responsive: isMobile ? {
             details: {
                 type: 'column',
                 target: 0
             }
-        },
+        } : false,
+        scrollX: !isMobile,
         autoWidth: false,
         dom: '<"row"<"col-sm-5"B><"col-sm-7"fr>>t<"row"<"col-sm-5"i><"col-sm-7"p>>',
         buttons: [
