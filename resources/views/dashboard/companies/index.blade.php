@@ -18,11 +18,16 @@
         white-space: nowrap;
     }
 
-    /* DataTables Responsive tidak dipakai: tidak ada kolom kontrol (+) atau child row. */
-    #data-table-companies tbody tr.child,
-    #data-table-companies tbody td.dtr-control,
-    #data-table-companies thead th.dtr-control {
-        display: none !important;
+    #data-table-companies th.dtr-control,
+    #data-table-companies td.dtr-control {
+        width: 32px;
+        min-width: 32px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    #data-table-companies td.dtr-control {
+        cursor: pointer;
     }
 </style>
 @endpush
@@ -74,6 +79,7 @@
                     <table id="data-table-companies" class="table table-striped table-bordered align-middle text-nowrap w-100">
                         <thead>
                             <tr>
+                                <th class="dtr-control" data-orderable="false" data-searchable="false"></th>
                                 <th width="1%">No</th>
                                 <th width="1%" data-orderable="false">Logo</th>
                                 <th class="text-nowrap">Company Name</th>
@@ -115,8 +121,12 @@ $(function () {
         processing: true,
         serverSide: true,
         searching: true,
-        // Gunakan scroll horizontal pada wrapper tabel, bukan child-row (+) Responsive.
-        responsive: false,
+        responsive: {
+            details: {
+                type: 'column',
+                target: 0
+            }
+        },
         autoWidth: false,
         ajax: {
             url: window.location.href,
@@ -187,6 +197,14 @@ $(function () {
         ],
         columns: [
             {
+                data: null,
+                defaultContent: '',
+                className: 'dtr-control',
+                orderable: false,
+                searchable: false,
+                width: '32px'
+            },
+            {
                 data: 'no',
                 name: 'id',
                 orderable: true,
@@ -236,7 +254,7 @@ $(function () {
                 }
             }
         ],
-        order: [[0, 'desc']],
+        order: [[1, 'desc']],
         pageLength: 10,
         lengthMenu: [10, 25, 50, 100],
         language: {
