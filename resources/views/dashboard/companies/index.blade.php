@@ -9,22 +9,14 @@
 
     #data-table-companies {
         width: 100% !important;
-        table-layout: auto;
     }
 
-    #data-table-companies th,
-    #data-table-companies td {
-        white-space: normal;
-        overflow-wrap: anywhere;
-        vertical-align: middle;
-    }
-
-    #data-table-companies th.dtr-control,
-    #data-table-companies td.dtr-control {
+    #data-table-companies td.dtr-control,
+    #data-table-companies th.dtr-control {
         width: 32px;
         min-width: 32px;
         text-align: center;
-        white-space: nowrap;
+        vertical-align: middle;
     }
 
     #data-table-companies td.dtr-control {
@@ -203,6 +195,20 @@ $(function () {
                     });
                 }
             }
+        ],
+        columnDefs: [
+            { targets: 0, className: 'dtr-control', responsivePriority: 1, orderable: false, searchable: false },
+            { targets: 1, responsivePriority: 1 },
+            { targets: 2, responsivePriority: 3 },
+            { targets: 3, responsivePriority: 2 },
+            { targets: 4, responsivePriority: 5 },
+            { targets: 5, responsivePriority: 6 },
+            { targets: 6, responsivePriority: 7 },
+            { targets: 7, responsivePriority: 8 },
+            { targets: 8, responsivePriority: 9 },
+            { targets: 9, responsivePriority: 10 },
+            { targets: 10, responsivePriority: 4 },
+            { targets: 11, responsivePriority: 1 }
         ],
         columns: [
             {
