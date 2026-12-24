@@ -1,5 +1,32 @@
 @extends('dashboard._layout.main')
 
+
+@push('page-css')
+<style>
+    #data-table-companies_wrapper {
+        width: 100%;
+    }
+
+    #data-table-companies_wrapper .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #data-table-companies {
+        min-width: 1100px;
+        width: 100% !important;
+        white-space: nowrap;
+    }
+
+    /* DataTables Responsive tidak dipakai: tidak ada kolom kontrol (+) atau child row. */
+    #data-table-companies tbody tr.child,
+    #data-table-companies tbody td.dtr-control,
+    #data-table-companies thead th.dtr-control {
+        display: none !important;
+    }
+</style>
+@endpush
+
 @section('container')
 
     <!-- BEGIN breadcrumb -->
@@ -88,7 +115,8 @@ $(function () {
         processing: true,
         serverSide: true,
         searching: true,
-        responsive: true,
+        // Gunakan scroll horizontal pada wrapper tabel, bukan child-row (+) Responsive.
+        responsive: false,
         autoWidth: false,
         ajax: {
             url: window.location.href,
