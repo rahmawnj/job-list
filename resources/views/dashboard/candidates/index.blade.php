@@ -1,5 +1,39 @@
 @extends('dashboard._layout.main')
 
+@push('page-css')
+<style>
+    #data-table-candidates_wrapper {
+        width: 100%;
+    }
+
+    #data-table-candidates {
+        width: 100% !important;
+    }
+
+    #data-table-candidates th.dtr-control,
+    #data-table-candidates td.dtr-control {
+        width: 32px;
+        min-width: 32px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    #data-table-candidates td.dtr-control {
+        cursor: pointer;
+    }
+
+    #data-table-candidates_wrapper .dtr-details {
+        width: 100%;
+    }
+
+    #data-table-candidates_wrapper .dtr-details th,
+    #data-table-candidates_wrapper .dtr-details td {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+</style>
+@endpush
+
 @section('container')
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="javascript:;">Home</a></li>
@@ -23,24 +57,23 @@
                 @endif
 
                 <div class="panel-body">
-                    <div class="table-responsive">
-                        <table id="data-table-candidates" class="table table-striped table-bordered align-middle w-100">
-                            <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Phone</th>
-                                    <th>Jobs</th>
-                                    <th>Latest Milestone</th>
-                                    <th>Linkedin</th>
-                                    <th>CV</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody></tbody>
-                        </table>
-                    </div>
+                    <table id="data-table-candidates" class="table table-striped table-bordered align-middle w-100">
+                        <thead>
+                            <tr>
+                                <th class="dtr-control" data-orderable="false" data-searchable="false"></th>
+                                <th>No</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Jobs</th>
+                                <th>Latest Milestone</th>
+                                <th>Linkedin</th>
+                                <th>CV</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
                 </div>
             </div>
         </div>
@@ -73,7 +106,12 @@ $(function () {
         processing: true,
         serverSide: false,
         searching: true,
-        responsive: true,
+        responsive: {
+            details: {
+                type: 'column',
+                target: 0
+            }
+        },
         autoWidth: false,
         dom: '<"row"<"col-sm-5"B><"col-sm-7"fr>>t<"row"<"col-sm-5"i><"col-sm-7"p>>',
         buttons: [
@@ -83,7 +121,7 @@ $(function () {
                 title: 'Candidates',
                 filename: 'candidates',
                 exportOptions: {
-                    columns: [0, 1, 2, 3, 4, 5, 6],
+                    columns: [1, 2, 3, 4, 5, 6, 7],
                     orthogonal: 'export',
                     modifier: {
                         search: 'applied',
@@ -94,7 +132,27 @@ $(function () {
             }
         ],
         data: @json($candidates),
+        columnDefs: [
+            { targets: 0, className: 'dtr-control', responsivePriority: 1, orderable: false, searchable: false },
+            { targets: 1, responsivePriority: 1 },
+            { targets: 2, responsivePriority: 2 },
+            { targets: 3, responsivePriority: 5 },
+            { targets: 4, responsivePriority: 6 },
+            { targets: 5, responsivePriority: 3 },
+            { targets: 6, responsivePriority: 7 },
+            { targets: 7, responsivePriority: 8 },
+            { targets: 8, responsivePriority: 9 },
+            { targets: 9, responsivePriority: 1 }
+        ],
         columns: [
+            {
+                data: null,
+                defaultContent: '',
+                className: 'dtr-control',
+                orderable: false,
+                searchable: false,
+                width: '32px'
+            },
             {
                 data: null,
                 name: 'row_number',
