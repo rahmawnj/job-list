@@ -7,15 +7,16 @@
         width: 100%;
     }
 
-    #data-table-companies_wrapper .table-responsive {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+    #data-table-companies {
+        width: 100% !important;
+        table-layout: auto;
     }
 
-    #data-table-companies {
-        min-width: 1100px;
-        width: 100% !important;
-        white-space: nowrap;
+    #data-table-companies th,
+    #data-table-companies td {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        vertical-align: middle;
     }
 
     #data-table-companies th.dtr-control,
@@ -23,11 +24,21 @@
         width: 32px;
         min-width: 32px;
         text-align: center;
-        vertical-align: middle;
+        white-space: nowrap;
     }
 
     #data-table-companies td.dtr-control {
         cursor: pointer;
+    }
+
+    #data-table-companies_wrapper .dtr-details {
+        width: 100%;
+    }
+
+    #data-table-companies_wrapper .dtr-details th,
+    #data-table-companies_wrapper .dtr-details td {
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 </style>
 @endpush
@@ -75,29 +86,27 @@
                 <!-- END alert -->
                 <!-- BEGIN panel-body -->
                 <div class="panel-body">
-                    <div class="table-responsive">
-                    <table id="data-table-companies" class="table table-striped table-bordered align-middle text-nowrap w-100">
+                    <table id="data-table-companies" class="table table-striped table-bordered align-middle w-100">
                         <thead>
                             <tr>
                                 <th class="dtr-control" data-orderable="false" data-searchable="false"></th>
                                 <th width="1%">No</th>
                                 <th width="1%" data-orderable="false">Logo</th>
-                                <th class="text-nowrap">Company Name</th>
-                                <th class="text-nowrap">Email</th>
-                                <th class="text-nowrap">No. HP Perusahaan</th>
-                                <th class="text-nowrap">Account Executive</th>
-                                <th class="text-nowrap">PIC / HRD</th>
-                                <th class="text-nowrap">Jabatan PIC</th>
-                                <th class="text-nowrap">No. HP PIC</th>
-                                <th class="text-nowrap">Jobs</th>
-                                <th class="text-nowrap" data-orderable="false">Action</th>
+                                <th>Company Name</th>
+                                <th>Email</th>
+                                <th>No. HP Perusahaan</th>
+                                <th>Account Executive</th>
+                                <th>PIC / HRD</th>
+                                <th>Jabatan PIC</th>
+                                <th>No. HP PIC</th>
+                                <th>Jobs</th>
+                                <th data-orderable="false">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             {{-- Data diisi oleh DataTables (server-side) --}}
                         </tbody>
                     </table>
-                    </div>
                 </div>
                 <!-- END hljs-wrapper -->
             </div>
@@ -223,7 +232,7 @@ $(function () {
                         '</figure>';
                 }
             },
-            { data: 'name', name: 'name' },
+            { data: 'name', name: 'name', render: function (data) { return data || '-'; } },
             { data: 'email', name: 'email', render: function (data) { return data && String(data).trim() !== '' ? data : '-'; } },
             { data: 'phone', name: 'phone', render: function (data) { return data && String(data).trim() !== '' ? data : '-'; } },
             { data: 'account_executive_name', name: 'account_executive_name', render: function (data) { return data && String(data).trim() !== '' ? data : '-'; } },
