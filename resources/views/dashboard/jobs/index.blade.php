@@ -3,89 +3,31 @@
 
 @push('page-css')
 <style>
-    /* Keep the Jobs table header, toolbar and pagination in one visual system. */
-    #content .breadcrumb {
-        margin-bottom: 12px;
+    #data-table-jobs_wrapper,
+    #data-table-jobs {
+        width: 100% !important;
     }
 
-    #content > .page-header {
-        margin-bottom: 20px;
-    }
-
-    #content .panel.panel-inverse {
-        border: 1px solid rgba(52, 143, 226, .14);
-        border-radius: 8px;
-        overflow: hidden;
-    }
-
-    #content .panel.panel-inverse > .panel-heading {
-        background: var(--bs-primary, #348fe2);
-        color: #fff;
-        border: 0;
-        padding: 14px 18px;
-    }
-
-    #content .panel.panel-inverse > .panel-heading .panel-title {
-        color: #fff;
-        font-weight: 600;
-    }
-
-    #data-table-jobs thead th {
-        background: color-mix(in srgb, var(--bs-primary, #348fe2) 9%, #fff);
-        color: #263445;
+    #data-table-jobs td.dtr-control,
+    #data-table-jobs th.dtr-control {
+        width: 32px;
+        min-width: 32px;
+        text-align: center;
         vertical-align: middle;
-        white-space: nowrap;
     }
 
-    #data-table-jobs_wrapper .dataTables_filter,
-    #data-table-jobs_wrapper .dataTables_length {
-        margin-bottom: 12px;
+    #data-table-jobs td.dtr-control {
+        cursor: pointer;
     }
 
-
-    #data-table-jobs_wrapper > .row:last-child {
-        margin-top: 8px;
-        padding: 8px 10px;
-        background: color-mix(in srgb, var(--bs-primary, #348fe2) 8%, #fff);
-        border-top: 1px solid color-mix(in srgb, var(--bs-primary, #348fe2) 18%, #fff);
-        border-radius: 0 0 6px 6px;
-        color: #263445;
+    #data-table-jobs_wrapper .dtr-details {
+        width: 100%;
     }
 
-    #data-table-jobs_wrapper .dataTables_info {
-        color: #526174;
-    }
-
-    #data-table-jobs_wrapper .dataTables_info,
-    #data-table-jobs_wrapper .dataTables_paginate {
-        padding-top: 14px;
-        padding-bottom: 14px;
-    }
-
-    #data-table-jobs_wrapper .dataTables_paginate .paginate_button.current,
-    #data-table-jobs_wrapper .dataTables_paginate .paginate_button.current:hover {
-        color: #fff !important;
-        background: var(--bs-primary, #348fe2) !important;
-        border: 1px solid var(--bs-primary, #348fe2) !important;
-        box-shadow: none !important;
-    }
-
-    #data-table-jobs_wrapper .dataTables_paginate .paginate_button:hover {
-        color: var(--bs-primary, #348fe2) !important;
-        background: color-mix(in srgb, var(--bs-primary, #348fe2) 10%, #fff) !important;
-        border-color: transparent !important;
-    }
-
-    @media (max-width: 767.98px) {
-        #data-table-jobs_wrapper .dataTables_info {
-            text-align: center;
-        }
-
-        #data-table-jobs_wrapper .dataTables_paginate {
-            display: flex;
-            justify-content: center;
-            overflow-x: auto;
-        }
+    #data-table-jobs_wrapper .dtr-details th,
+    #data-table-jobs_wrapper .dtr-details td {
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 </style>
 @endpush
@@ -133,10 +75,10 @@
                 <!-- END alert -->
                 <!-- BEGIN panel-body -->
                 <div class="panel-body">
-                    <div class="table-responsive">
                     <table id="data-table-jobs" class="table table-striped table-bordered align-middle w-100">
                         <thead>
                             <tr>
+                                <th class="dtr-control" data-orderable="false" data-searchable="false"></th>
                                 <th width="1%">No</th>
                                 <th data-orderable="false">Image</th>
                                 <th>Job Title</th>
@@ -150,7 +92,6 @@
                             {{-- Data diisi oleh DataTables (server-side) --}}
                         </tbody>
                     </table>
-                    </div>
                 </div>
                 <!-- END hljs-wrapper -->
             </div>
@@ -178,7 +119,12 @@ $(function () {
         processing: true,
         serverSide: true,
         searching: true,
-        responsive: true,
+        responsive: {
+            details: {
+                type: 'column',
+                target: 0
+            }
+        },
         autoWidth: false,
         ajax: {
             url: '/dashboard/jobs',
@@ -189,6 +135,14 @@ $(function () {
             }
         },
         columns: [
+            {
+                data: null,
+                defaultContent: '',
+                className: 'dtr-control',
+                orderable: false,
+                searchable: false,
+                width: '32px'
+            },
             {
                 data: 'no',
                 name: 'id',
@@ -235,7 +189,17 @@ $(function () {
                 }
             }
         ],
-        order: [[0, 'desc']],
+        columnDefs: [
+            { targets: 0, className: 'dtr-control', responsivePriority: 1, orderable: false, searchable: false },
+            { targets: 1, responsivePriority: 1 },
+            { targets: 2, responsivePriority: 3 },
+            { targets: 3, responsivePriority: 2 },
+            { targets: 4, responsivePriority: 4 },
+            { targets: 5, responsivePriority: 5 },
+            { targets: 6, responsivePriority: 6 },
+            { targets: 7, responsivePriority: 1 }
+        ],
+        order: [[1, 'desc']],
         pageLength: 10,
         lengthMenu: [10, 25, 50, 100],
         language: {
