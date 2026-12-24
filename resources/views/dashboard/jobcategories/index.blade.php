@@ -1,5 +1,37 @@
 @extends('dashboard._layout.main')
 
+
+@push('page-css')
+<style>
+    #data-table-jobcategories_wrapper,
+    #data-table-jobcategories {
+        width: 100% !important;
+    }
+
+    #data-table-jobcategories td.dtr-control,
+    #data-table-jobcategories th.dtr-control {
+        width: 32px;
+        min-width: 32px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    #data-table-jobcategories td.dtr-control {
+        cursor: pointer;
+    }
+
+    #data-table-jobcategories_wrapper .dtr-details {
+        width: 100%;
+    }
+
+    #data-table-jobcategories_wrapper .dtr-details th,
+    #data-table-jobcategories_wrapper .dtr-details td {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+</style>
+@endpush
+
 @section('container')
 
     <!-- BEGIN breadcrumb -->
@@ -43,10 +75,10 @@
                 <!-- END alert -->
                 <!-- BEGIN panel-body -->
                 <div class="panel-body">
-                    <div class="table-responsive">
                     <table id="data-table-jobcategories" class="table table-striped table-bordered align-middle w-100">
                         <thead>
                             <tr>
+                                <th class="dtr-control" data-orderable="false" data-searchable="false"></th>
                                 <th width="1%">No</th>
                                 <th>Name</th>
                                 <th class="text-nowrap">slug</th>
@@ -59,7 +91,6 @@
                             {{-- Data diisi oleh DataTables (server-side) --}}
                         </tbody>
                     </table>
-                    </div>
                 </div>
                 <!-- END hljs-wrapper -->
             </div>
@@ -79,14 +110,16 @@ $(function () {
         return;
     }
 
-    // Mobile: expandable row. Desktop/tablet: horizontal scroll on the table.
-    var isMobile = window.matchMedia('(max-width: 767.98px)').matches;
-
     var table = $('#data-table-jobcategories').DataTable({
         processing: true,
         serverSide: true,
         searching: true,
-        responsive: true,
+        responsive: {
+            details: {
+                type: 'column',
+                target: 0
+            }
+        },
         autoWidth: false,
         ajax: {
             url: '/dashboard/jobcategories',
@@ -96,7 +129,24 @@ $(function () {
                 console.error('DataTables AJAX error', xhr.status, xhr.responseText);
             }
         },
+        columnDefs: [
+            { targets: 0, className: 'dtr-control', responsivePriority: 1, orderable: false, searchable: false },
+            { targets: 1, responsivePriority: 1 },
+            { targets: 2, responsivePriority: 2 },
+            { targets: 3, responsivePriority: 3 },
+            { targets: 4, responsivePriority: 4 },
+            { targets: 5, responsivePriority: 5 },
+            { targets: 6, responsivePriority: 1 }
+        ],
         columns: [
+            {
+                data: null,
+                defaultContent: '',
+                className: 'dtr-control',
+                orderable: false,
+                searchable: false,
+                width: '32px'
+            },
             {
                 data: 'no',
                 name: 'id',
@@ -138,7 +188,7 @@ $(function () {
                 }
             }
         ],
-        order: [[0, 'desc']],
+        order: [[1, 'desc']],
         pageLength: 10,
         lengthMenu: [10, 25, 50, 100],
         language: {
